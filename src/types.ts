@@ -15,3 +15,13 @@ export interface TimeSlot {
   /** The length of the time slot, in minutes. */
   duration: number;
 };
+
+/**
+ * Represents the current status of the countdown timer.
+ */
+export interface CountdownStatus {
+  /** Indicates whether the countdown timer is currently active. */
+  isActive: boolean;
+  /** The time slot that is currently being counted down, if any. */
+  currentTimeSlot?: TimeSlot;
+}
