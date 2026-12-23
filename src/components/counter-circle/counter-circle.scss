@@ -10,13 +10,4 @@
   gap: 1rem;
   align-items: center;
   justify-content: center;
-
-  .countdown-circle {
-    position: absolute;
-    top: -1rem;
-    left: -1rem;
-    width: calc(100% + 2rem);
-    height: calc(100% + 2rem);
-    transform: rotate(-90deg);
-  }
 }

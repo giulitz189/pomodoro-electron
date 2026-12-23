@@ -5,13 +5,13 @@ import './countdown.scss';
 
 interface CountdownProps {
   timeSlot?: TimeSlot;
+  timeRemaining: number;
   paused?: boolean;
+  setTimeRemaining: (time: number) => void;
   onComplete?: () => void;
 }
 
-export const Countdown = ({ timeSlot, paused, onComplete }: CountdownProps) => {
-  const [timeRemaining, setTimeRemaining] = useState(0);
-
+export const Countdown = ({ timeSlot, timeRemaining, paused, setTimeRemaining, onComplete }: CountdownProps) => {
   const getTimeRemaining = () => {
     const minutes = Math.floor(timeRemaining / 60);
     const seconds = timeRemaining % 60;
@@ -27,20 +27,17 @@ export const Countdown = ({ timeSlot, paused, onComplete }: CountdownProps) => {
   useEffect(() => {
     if (!timeSlot) return;
 
-    const interval = setInterval(() => {
-        setTimeRemaining((prev) => {
-            if (paused) return prev;
-            if (prev < 0) {
-                clearInterval(interval);
-                if (onComplete) onComplete();
-                return 0;
-            }
-            return prev - 1;
-        });
+    const timeout = setTimeout(() => {
+      if (paused) return;
+      if (timeRemaining < 0) {
+        clearTimeout(timeout);
+        if (onComplete) onComplete();
+        setTimeRemaining(0);
+      } else setTimeRemaining(timeRemaining - 1);
     }, 1000);
     
-    return () => clearInterval(interval);
-  }, [timeSlot, paused, onComplete]);
+    return () => clearTimeout(timeout);
+  }, [timeSlot, timeRemaining, paused, setTimeRemaining, onComplete]);
 
   return (
     <div className="countdown-container">

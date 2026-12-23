@@ -4,6 +4,7 @@ import { MinuteCounter } from '../minute-counter/minute-counter';
 import { TimeInput } from '../time-input/time-input';
 import { Switcher } from '../switcher/switcher';
 import { Countdown } from '../countdown/countdown';
+import { CountdownCircle } from '../countdown-circle/countdown-circle';
 import { CounterCircleMode } from '../../utils/enums';
 import { CountdownStatus } from '../../types';
 import './counter-circle.scss';
@@ -31,11 +32,26 @@ export const CounterCircle = ({
   setTime,
   onTimeslotComplete
 }: CounterCircleProps) => {
+  const [timeRemaining, setTimeRemaining] = useState(0);
+
   return (
     <>
       <div className="counter-circle">
         {countdownStatus.isActive ? (
-          <Countdown timeSlot={countdownStatus.currentTimeSlot!} paused={paused} onComplete={onTimeslotComplete} />
+          <>
+            <Countdown
+              timeSlot={countdownStatus.currentTimeSlot!}
+              timeRemaining={timeRemaining}
+              paused={paused}
+              onComplete={onTimeslotComplete}
+              setTimeRemaining={setTimeRemaining}
+            />
+            <CountdownCircle
+              type={countdownStatus.currentTimeSlot!.type}
+              duration={countdownStatus.currentTimeSlot!.duration}
+              elapsed={timeRemaining}
+            />
+          </>
         ) : (
           <>
             <Switcher
@@ -54,18 +70,6 @@ export const CounterCircle = ({
             )}
           </>
         )}
-        {/* TODO: to move in a separate component*/}
-        <svg className="countdown-circle">
-          <circle
-            r="10.5rem" cx="50%" cy="50%"
-            stroke="#8ffe09"
-            fill="none"
-            pathLength="360"
-            strokeWidth="1rem"
-            strokeDasharray="45 360"
-            strokeLinecap="round"
-          />
-        </svg>
       </div>
     </>
   );
