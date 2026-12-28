@@ -13,6 +13,7 @@ interface CountdownProps {
 
 export const Countdown = ({ timeSlot, timeRemaining, paused, setTimeRemaining, onComplete }: CountdownProps) => {
   const getTimeRemaining = () => {
+    if (timeRemaining < 0) return "00:00";
     const minutes = Math.floor(timeRemaining / 60);
     const seconds = timeRemaining % 60;
     return `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;

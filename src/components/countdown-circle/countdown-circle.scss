@@ -6,6 +6,10 @@
   height: calc(100% + 2rem);
   transform: rotate(-90deg);
 
+  &:not(.full) circle {
+    transition: stroke-dashoffset 1s linear;
+  }
+
   &.break {
     transform: rotate(-90deg) rotateX(180deg);
   }
