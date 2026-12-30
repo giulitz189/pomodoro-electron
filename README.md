@@ -170,6 +170,11 @@ This project includes audio files downloaded from Pixabay.
   - Source: https://pixabay.com/sound-effects/technology-new-notification-054-494259/
   - License: Free for use under the Pixabay [Content License](https://pixabay.com/service/license-summary/). Attribution provided voluntarily.
 
+- `src/assets/icons/egg-timer.*`
+  - Author: [OpenClipart-Vectors](https://pixabay.com/users/openclipart-vectors-30363/)
+  - Source: https://pixabay.com/vectors/egg-timer-egg-timer-timer-kitchen-154763/
+  - License: Free for use under the Pixabay [Content License](https://pixabay.com/service/license-summary/). Attribution provided voluntarily.
+
 ## Author
 
 **Giuliano 'OneHalf' Gradilone** - [klaimer671@gmail.com](mailto:klaimer671@gmail.com)
