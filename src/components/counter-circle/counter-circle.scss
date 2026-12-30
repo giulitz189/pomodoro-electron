@@ -1,8 +1,9 @@
 .counter-circle {
   width: 20rem;
   height: 20rem;
+  position: relative;
   border-radius: 50%;
-  border: 1rem solid #808080;
+  border: 1rem solid rgba(128, 128, 128, .5);
 
   display: flex;
   flex-direction: column;

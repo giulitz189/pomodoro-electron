@@ -6,12 +6,13 @@ import './timer-buttons.scss';
 
 interface TimerButtonsProps {
   started: boolean;
+  paused: boolean;
   onStart: () => void;
   onPause: () => void;
   onReset: () => void;
 };
 
-export const TimerButtons = ({ started, onStart, onPause, onReset }: TimerButtonsProps) => {
+export const TimerButtons = ({ started, paused, onStart, onPause, onReset }: TimerButtonsProps) => {
   const [positiveClicked, setPositiveClicked] = useState(false);
   const [negativeClicked, setNegativeClicked] = useState(false);
 
@@ -22,11 +23,11 @@ export const TimerButtons = ({ started, onStart, onPause, onReset }: TimerButton
         onMouseDown={() => setPositiveClicked(true)}
         onMouseUp={() => {
           setPositiveClicked(false);
-          if (started) onPause();
-          else onStart();
+          if (!started) onStart();
+          else onPause();
         }}
       >
-        <FontAwesomeIcon icon={started ? faPause : faPlay} />
+        <FontAwesomeIcon icon={(started && !paused ? faPause : faPlay)} />
       </div>
       <div
         className={`button negative ${negativeClicked ? 'clicked' : ''}`}
