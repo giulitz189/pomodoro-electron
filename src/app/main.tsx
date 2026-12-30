@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
+import useSound from 'use-sound';
 
 import { CounterCircle } from '../components/counter-circle/counter-circle';
 import { TimerButtons } from '../components/timer-buttons/timer-buttons';
 import { CounterCircleMode } from '../utils/enums';
 import { getMinutesUntilTime } from '../utils/time';
 import { buildPomodoroSchedule } from '../utils/functions';
-import { CountdownStatus, TimeSlot } from '../types';
+import { CountdownStatus, TimeSlot, TimeSlotType } from '../types';
+import EndFocusSound from '../assets/finish-focus.mp3';
+import EndBreakSound from '../assets/finish-break.mp3';
 import './main.scss';
 
 export const Main = () => {
@@ -21,6 +24,9 @@ export const Main = () => {
   const [countdownStatus, setCountdownStatus] = useState<CountdownStatus>({ isActive: false });
   const [timeSlots, setTimeSlots] = useState<TimeSlot[]>([]);
   const [paused, setPaused] = useState(false);
+
+  const [endFocusSound] = useSound(EndFocusSound);
+  const [endBreakSound] = useSound(EndBreakSound);
 
   const handleStart = () => {
     const totalMinutes = mode === CounterCircleMode.Minutes ? minutes : getMinutesUntilTime(time);
@@ -44,6 +50,14 @@ export const Main = () => {
   }, [timeSlots])
 
   const handleTimeslotComplete = () => {
+    switch (countdownStatus.currentTimeSlot?.type) {
+      case TimeSlotType.FOCUS:
+        endFocusSound();
+        break;
+      case TimeSlotType.BREAK:
+        endBreakSound();
+        break;
+    }
     const updatedTimeSlots = timeSlots && timeSlots.length > 0 ? timeSlots.slice(1) : [];
     setTimeSlots(updatedTimeSlots);
   };

@@ -104,19 +104,28 @@ Before you begin, ensure you have the following installed:
 ```
 pomodoro-electron/
 ├── src/
-│   ├── main.ts           # Electron main process
-│   ├── renderer.ts       # Renderer process entry point
-│   ├── preload.ts        # Preload script for IPC
-│   ├── app.tsx           # Root React component
-│   ├── index.html        # Main HTML file
-│   ├── index.css         # Global styles
-│   └── app/
-│       ├── main.tsx      # Main component
-│       └── main.scss     # Component styles
-├── webpack.*.config.ts   # Webpack configuration files
-├── forge.config.mts      # Electron Forge configuration
-├── tsconfig.json         # TypeScript configuration
-└── package.json          # Project dependencies and scripts
+│   ├── main/                   # Electron main process
+│   │   └── main.ts
+│   ├── preload/                # Context bridge and IPC APIs
+│   │   └── preload.ts
+│   ├── renderer/               # React application
+│   │   ├── app.tsx             # Root application component
+│   │   ├── renderer.tsx        # React entry point
+│   │   ├── index.html          # Application page
+│   │   ├── index.css           # Global styles
+│   │   ├── app/
+│   │   │   ├── main.tsx        # Pomodoro timer interface
+│   │   │   └── main.scss       # Timer interface styles
+│   │   └── assets/             # Icons and notification audio
+│   └── shared/                 # Shared types and utilities
+├── webpack.main.config.ts      # Main process bundler
+├── webpack.preload.config.ts   # Preload process bundler
+├── webpack.renderer.config.ts  # Renderer process bundler
+├── webpack.plugins.ts          # Shared webpack plugins
+├── webpack.rules.ts            # Webpack module rules
+├── forge.config.mts            # Electron Forge configuration
+├── tsconfig.json               # TypeScript configuration
+└── package.json                # Dependencies and npm scripts
 ```
 
 ## Technology Stack
@@ -146,6 +155,20 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 ## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
+
+### Third-party media
+
+This project includes audio files downloaded from Pixabay.
+
+- `src/assets/finish-focus.mp3`
+  - Author: [Universfield](https://pixabay.com/users/universfield-28281460/)
+  - Source: https://pixabay.com/sound-effects/film-special-effects-new-notification-022-370046/
+  - License: Free for use under the Pixabay [Content License](https://pixabay.com/service/license-summary/). Attribution provided voluntarily.
+
+- `src/assets/finish-break.mp3`
+  - Author: [Universfield](https://pixabay.com/users/universfield-28281460/)
+  - Source: https://pixabay.com/sound-effects/technology-new-notification-054-494259/
+  - License: Free for use under the Pixabay [Content License](https://pixabay.com/service/license-summary/). Attribution provided voluntarily.
 
 ## Author
 
